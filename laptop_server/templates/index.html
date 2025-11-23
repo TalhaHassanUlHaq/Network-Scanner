@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wi-Fi Scanner Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1rem; background:#f7f9fc; }
+    h1 { margin-top:0; }
+    .meta { margin-bottom: 1rem; font-size:0.9rem; color:#555; }
+    table { width:100%; border-collapse: collapse; margin-top:1rem; background:#fff; }
+    th, td { padding: 6px 8px; border: 1px solid #ddd; font-size: 0.85rem; }
+    th { background:#0d6efd; color:#fff; cursor:pointer; }
+    tr:nth-child(even){ background:#f2f6fa; }
+    .rssi-bar { height:6px; background:#0d6efd; }
+    .flex { display:flex; gap:2rem; flex-wrap:wrap; }
+    .panel { background:#fff; padding:1rem; border:1px solid #ddd; border-radius:6px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+    #devices { font-weight:bold; }
+    .footer { margin-top:2rem; font-size:0.75rem; color:#777; }
+  </style>
+</head>
+<body>
+  <h1>Wi-Fi Scanner Dashboard</h1>
+  <div class="meta">Devices: <span id="devices">-</span> | Last Update: <span id="lastUpdate">-</span></div>
+  <div class="flex">
+    <div class="panel" style="flex:1; min-width:320px;">
+      <canvas id="rssiChart" height="200"></canvas>
+    </div>
+    <div class="panel" style="flex:2; min-width:420px;">
+      <table id="netTable">
+        <thead>
+          <tr>
+            <th data-sort="ssid">SSID</th>
+            <th data-sort="rssi">RSSI</th>
+            <th data-sort="bssid">BSSID</th>
+            <th data-sort="channel">Channel</th>
+            <th data-sort="auth">Auth</th>
+            <th data-sort="device_id">Device</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer">Updates every 2s. RSSI bars reflect relative signal strength (higher is better, closer to 0). Negative dBm values shown.</div>
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
